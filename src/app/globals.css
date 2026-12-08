@@ -1,0 +1,121 @@
+/* The Grand Prix design system in Starknet Rider colours: deep navy, coral, soft violet.
+   Only token values change here. */
+@import "./globals.rtn.css";
+
+:root {
+  /* night: near-black */
+  --ink: #08083a;
+  --ink-soft: #0c0c4f;
+  --ink-raised: #15155a;
+  --grid: #17175a;
+  --hairline: #26266b;
+  --steel: #393985;
+
+  /* live and gains: green · sells and losses: red */
+  --chart: #3ddc84;
+  --chart-dim: #17754a;
+  --blood: #ff6b7a;
+  --amber: #ffae45;
+  --sky: #c9bff9;
+
+  /* text */
+  --bone: #ffffff;
+  --flat: #aeaccf;
+  --flat-dim: #9b99c2;
+
+  /* accent: coral for text and fills on navy */
+  --papaya: #ec796b;
+  --papaya-hot: #f4988c;
+  --lav: #e9e5ff;
+
+  /* coral, for fills, marks and glows */
+  --brand: #ec796b;
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  background-image:
+    radial-gradient(110% 70% at 50% 0%, rgba(236,121,107, 0.08), transparent 62%),
+    radial-gradient(90% 60% at 100% 100%, rgba(180,167,245, 0.04), transparent 60%);
+}
+
+@theme inline {
+  --color-brand-soft: #8f7fe8;
+}
+
+/* Panels written for the wallet flows (wallet, margin, spot, receipts) speak
+   the Grand Prix grammar too: square steel plates, display-face buttons,
+   telemetry digits. */
+@theme inline {
+  --color-lavender: var(--bone);
+  --color-mute: var(--flat);
+  --color-cyan: var(--chart);
+  --color-pink: var(--blood);
+  --color-ink-2: var(--ink-soft);
+  --color-ink-3: var(--ink-raised);
+  --color-line: var(--steel);
+}
+.card {
+  background: var(--ink-soft);
+  border: 2px solid var(--steel);
+  border-radius: 0;
+}
+.btn {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 900;
+  border: 2px solid transparent;
+  padding: 12px 16px;
+  touch-action: manipulation;
+  transition: background var(--dur-quick) var(--ease-gp), color var(--dur-quick) var(--ease-gp), border-color var(--dur-quick) var(--ease-gp);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-primary {
+  background: var(--papaya);
+  border-color: var(--papaya);
+  color: var(--ink);
+}
+.btn-primary:hover {
+  background: var(--papaya-hot);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--steel);
+  color: var(--flat);
+}
+.btn-ghost:hover {
+  border-color: var(--papaya);
+  color: var(--papaya);
+}
+.label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--flat);
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.font-display {
+  font-family: var(--font-display);
+}
+.glow {
+  box-shadow: 0 0 22px rgba(180,167,245, 0.35);
+}
+
+/* Coral to violet sweep for the wordmark and headline. */
+.br-grad { background: linear-gradient(90deg, #ec796b, #b4a7f5); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; }
+
+/* Solid accent fills are coral with navy text. */
+.bg-papaya, .btn-primary, .hover\:bg-papaya:hover { background-color: #ec796b !important; color: #0c0c4f !important; }
+.btn-primary:hover { background-color: #f4988c !important; }
